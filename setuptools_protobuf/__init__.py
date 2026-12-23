@@ -5,6 +5,7 @@ import os
 import platform
 import subprocess
 import sys
+import tomllib
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -211,13 +212,9 @@ def pyprojecttoml_config(dist: Distribution) -> None:
 
     dist.protoc_version = None  # type: ignore
 
-    if sys.version_info[:2] >= (3, 11):
-        from tomllib import load as toml_load
-    else:
-        from tomli import load as toml_load
     try:
         with open("pyproject.toml", "rb") as f:
-            cfg = toml_load(f).get("tool", {}).get("setuptools-protobuf")
+            cfg = tomllib.load(f).get("tool", {}).get("setuptools-protobuf")
     except FileNotFoundError:
         pass
     else:
